@@ -8,7 +8,7 @@ const navLinks = [
         title: "About Us",
     },
     {
-        id: "work",
+        id: "art",
         title: "The Art",
     },
     {
@@ -21,13 +21,13 @@ const cocktailLists = [
     {
         name: "Chapel Hill Shiraz",
         country: "AU",
-        detail: "Battle",
+        detail: "Bottle",
         price: "$10",
     },
     {
         name: "Caten Malbee",
         country: "AU",
-        detail: "Battle",
+        detail: "Bottle",
         price: "$49",
     },
     {
@@ -48,13 +48,13 @@ const mockTailLists = [
     {
         name: "Tropical Bloom",
         country: "US",
-        detail: "Battle",
+        detail: "Bottle",
         price: "$10",
     },
     {
         name: "Passionfruit Mint",
         country: "US",
-        detail: "Battle",
+        detail: "Bottle",
         price: "$49",
     },
     {
@@ -141,7 +141,7 @@ const sliderLists = [
         image: "/images/drink1.png",
         title: "Simple Ingredients, Bold Flavor",
         description:
-            "Made with tequila, lime juice, and orange liqueur, the Margarita is easy to make and full of character. Add a salted rim for the perfect drink on summer nights.",
+            "Fresh mint, zesty lime, sugar, and soda come together in a cool, classic Mojito that's easy to make and full of character.",
     },
     {
         id: 2,
@@ -149,7 +149,7 @@ const sliderLists = [
         image: "/images/drink2.png",
         title: "A Zesty Classic That Never Fails",
         description:
-            "The Margarita is a classic that balances tangy lime, smooth tequila, and a touch of sweetness. Shaken, frozen, or on the rocks—it’s always crisp & refreshing.",
+            "Muddled raspberries, fresh mint, and zesty lime balance sweetness with a crisp, refreshing finish—perfect on the rocks.",
     },
     {
         id: 3,
@@ -157,7 +157,7 @@ const sliderLists = [
         image: "/images/drink3.png",
         title: "Simple Ingredients, Bold Flavor",
         description:
-            "Made with tequila, lime juice, and orange liqueur, the Margarita is easy to make and full of character. Add a salted rim for the perfect drink on summer nights.",
+            "Violet Breeze blends floral notes with citrus and mint for a light, refreshing twist on the classic.",
     },
     {
         id: 4,

@@ -20,7 +20,6 @@ body {
   width: 100%;
   background-color: black;
   color: white;
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
@@ -53,7 +52,7 @@ body {
 }
 
 @utility masked-img {
-  mask-image: url("/public/images/mask-img.png");
+  mask-image: url("/images/mask-img.png");
   mask-repeat: no-repeat;
   mask-position: center;
   mask-size: 50%;
@@ -86,7 +85,23 @@ main {
 }
 
 .noisy {
-  @apply absolute inset-0 size-full bg-[url("/images/noise.png")];
+  @apply absolute inset-0 size-full;
+  /* Tiny SVG noise instead of the 1.8 MB PNG, tiled so it stays cheap to paint. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  pointer-events: none;
+}
+
+.will-fade,
+.masked-img,
+.left-leaf,
+.right-leaf,
+#c-left-leaf,
+#c-right-leaf,
+#f-left-leaf,
+#f-right-leaf {
+  will-change: transform, opacity;
 }
 
 #hero {

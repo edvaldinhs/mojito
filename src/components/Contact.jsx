@@ -1,4 +1,4 @@
-import {openingHours, socials} from "../../constants/index.js";
+import {openingHours, socials, storeInfo} from "../../constants/index.js";
 import {useGSAP} from "@gsap/react";
 import {SplitText} from "gsap/all";
 import gsap from 'gsap';
@@ -18,7 +18,7 @@ const Contact = () => {
         timeline.from(titleSplit.words, {
             opacity: 0, yPercent: 100, stagger: 0.02
         })
-            .from('#contact h4, #contact p', {
+            .from('#contact h3, #contact p', {
                 opacity: 0, yPercent: 100, stagger: 0.02
             } )
             .to('#f-right-leaf', {
@@ -32,20 +32,20 @@ const Contact = () => {
 
     return (
         <footer id="contact">
-            <img src="/images/footer-left-leaf.png" alt="l-leaf" id="f-left-leaf"/>
-            <img src="/images/footer-right-leaf.png" alt="r-leaf" id="f-right-leaf"/>
+            <img src="/images/footer-left-leaf.png" alt="l-leaf" id="f-left-leaf" loading="lazy" decoding="async"/>
+            <img src="/images/footer-right-leaf.png" alt="r-leaf" id="f-right-leaf" loading="lazy" decoding="async"/>
 
             <div className="content">
-                <h2>Where to Find Us</h2>
+                <h2>{storeInfo.heading}</h2>
 
                 <div>
                     <h3>Visit Our Bar</h3>
-                    <p>455, Rag Blvd, #404, Los Angeles, CA 90210</p>
+                    <p>{storeInfo.address}</p>
                 </div>
                 <div>
                     <h3>Contact Us</h3>
-                    <p>(555) 987-6543</p>
-                    <p>hello@jscocktail.com</p>
+                    <p>{storeInfo.contact.phone}</p>
+                    <p>{storeInfo.contact.email}</p>
                 </div>
 
                 <div>
@@ -68,7 +68,7 @@ const Contact = () => {
                             rel="noopener noreferrer"
                             aria-label={social.name}
                             >
-                                <img src={social.icon} alt="social icon" />
+                                <img src={social.icon} alt="social icon" loading="lazy" decoding="async" />
                             </a>
                         ))}
                     </div>

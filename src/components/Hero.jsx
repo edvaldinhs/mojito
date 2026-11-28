@@ -1,16 +1,12 @@
 import {useGSAP} from "@gsap/react";
-import {SplitText} from "gsap/all";
+import {ScrollTrigger, SplitText} from "gsap/all";
 import gsap from "gsap";
-import {useRef, useState} from "react";
-import {useMediaQuery} from "react-responsive";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {useRef} from "react";
 
 const Hero = () => {
     const videoRef = useRef();
 
-    const isMobile = useMediaQuery({ maxWidth: 767 });
-
-    useGSAP(() =>{
+    useGSAP(() => {
         const heroSplit = new SplitText('.title', {type: 'chars, words'});
 
         const paragraphSplit = new SplitText('.subtitle', {type: 'lines'});
@@ -33,6 +29,93 @@ const Hero = () => {
             delay: 1,
         });
 
+        const mm = gsap.matchMedia();
+
+        const setupVideoScrub = ({start, end, pin}) => {
+            const video = videoRef.current;
+
+            let targetTime = 0;
+            let disposed = false;
+            let canSeek = true;
+            let frameHandle = null;
+            let frameTimeout = null;
+            let rafHandle = null;
+            let lastWrite = 0;
+
+            const markFrameReady = () => {
+                canSeek = true;
+                frameHandle = null;
+                if (frameTimeout !== null) {
+                    clearTimeout(frameTimeout);
+                    frameTimeout = null;
+                }
+            };
+
+            // Mobile decoders can't keep up with a currentTime write on every tick.
+            const tick = () => {
+                if (disposed) return;
+                rafHandle = requestAnimationFrame(tick);
+
+                const now = performance.now();
+                if (now - lastWrite < 1000 / 30 || !canSeek || video.seeking) return;
+                if (Math.abs(video.currentTime - targetTime) <= 1 / 30) return;
+
+                video.currentTime = targetTime;
+                lastWrite = now;
+                canSeek = false;
+
+                if (typeof video.requestVideoFrameCallback === 'function') {
+                    frameHandle = video.requestVideoFrameCallback(markFrameReady);
+                    frameTimeout = setTimeout(markFrameReady, 100);
+                } else {
+                    canSeek = true;
+                }
+            };
+
+            const attachScrub = () => {
+                const duration = video.duration;
+                if (!Number.isFinite(duration) || duration <= 0) return;
+
+                ScrollTrigger.create({
+                    trigger: video,
+                    start,
+                    end,
+                    pin,
+                    onUpdate: (self) => {
+                        targetTime = self.progress * duration;
+                    },
+                    onRefresh: (self) => {
+                        targetTime = self.progress * duration;
+                    },
+                });
+
+                rafHandle = requestAnimationFrame(tick);
+            };
+
+            if (video.readyState >= 1) {
+                attachScrub();
+            } else {
+                video.addEventListener('loadedmetadata', attachScrub, {once: true});
+            }
+
+            return () => {
+                disposed = true;
+                video.removeEventListener('loadedmetadata', attachScrub);
+                if (rafHandle !== null) cancelAnimationFrame(rafHandle);
+                if (frameHandle !== null && typeof video.cancelVideoFrameCallback === 'function') {
+                    video.cancelVideoFrameCallback(frameHandle);
+                }
+                if (frameTimeout !== null) clearTimeout(frameTimeout);
+            };
+        };
+
+        mm.add('(min-width: 768px)', () =>
+            setupVideoScrub({start: 'center 60%', end: 'bottom top', pin: true})
+        );
+        mm.add('(max-width: 767px)', () =>
+            setupVideoScrub({start: 'top 50%', end: '120% top', pin: true})
+        );
+
         gsap.timeline({
             scrollTrigger: {
                 trigger: '#hero',
@@ -42,28 +125,10 @@ const Hero = () => {
             }
         })
             .to('.right-leaf', {y: 200}, 0)
-            .to('.left-leaf', {y: -200}, 0)
+            .to('.left-leaf', {y: -200}, 0);
 
-        const startValue = isMobile ? 'top 50%' : 'center 60%'
-        const endValue = isMobile ? '120% top' : 'bottom top'
-
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: 'video',
-                start: startValue,
-                end: endValue,
-                scrub: true,
-                pin: true,
-            }
-        })
-
-        videoRef.current.onloadedmetadata = () => {
-            tl.to(videoRef.current, {
-                currentTime: videoRef.current.duration,
-                ease: "none",
-            })
-        }
-    }, [isMobile])
+        return () => mm.revert();
+    })
     return (
         <>
         <section id="hero" className="noisy">
@@ -92,6 +157,7 @@ const Hero = () => {
             <video
                 ref={videoRef}
                 src="/videos/output.mp4"
+                poster="/images/under-img.jpg"
                 muted
                 playsInline
                 preload="auto"

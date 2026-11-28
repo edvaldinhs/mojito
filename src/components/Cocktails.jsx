@@ -4,7 +4,7 @@ import {cocktailLists, mockTailLists} from "../../constants/index.js";
 
 const Cocktails = () => {
     useGSAP(() => {
-        const parallaxTimeline = gsap.timeline({
+        gsap.timeline({
             scrollTrigger: {
                 trigger: '#cocktails',
                 start: 'top 30%',
@@ -12,14 +12,8 @@ const Cocktails = () => {
                 scrub: true,
             }
         })
-
-        parallaxTimeline
-            .from('#c-left-leaf', {
-            x: -100, y: 100
-        })
-            .from('#c-right-leaf', {
-            x: 100, y: 100
-        })
+            .from('#c-left-leaf', {x: -100, y: 100})
+            .from('#c-right-leaf', {x: 100, y: 100});
     })
     return (
         <section id="cocktails" className="noisy">

@@ -10,15 +10,14 @@ const Menu = () => {
     const [currentIndex, setCurrentIndex] = useState(0)
 
     useGSAP(() => {
-        gsap.fromTo('#title', {opacity: 0}, { opacity: 1, duration: 1});
-        gsap.fromTo('.cocktail img', {opacity: 0, xPercent: -100}, {xPercent: 0, opacity: 1, duration: 1, ease: 'power1.inOut'})
-        gsap.fromTo('.details h2', {yPercent: 100, opacity: 0}, {
-            yPercent: 0, opacity:100, ease: 'power1.inOut'
+        gsap.timeline({
+            defaults: {duration: 1, ease: 'power1.inOut', overwrite: 'auto'},
         })
-        gsap.fromTo('.details ', {yPercent: 100, opacity: 0}, {
-            yPercent: 0, opacity:100, ease: 'power1.inOut'
-        })
-    }, [currentIndex])
+            .fromTo('#title', {opacity: 0}, {opacity: 1}, 0)
+            .fromTo('.cocktail img', {opacity: 0, xPercent: -100}, {xPercent: 0, opacity: 1}, 0)
+            .fromTo('.details h2', {yPercent: 100, opacity: 0}, {yPercent: 0, opacity: 1}, 0.1)
+            .fromTo('.details p', {yPercent: 100, opacity: 0}, {yPercent: 0, opacity: 1}, 0.15);
+    }, {dependencies: [currentIndex], revertOnUpdate: true})
 
     const totalCocktails = sliderLists.length;
 
@@ -38,8 +37,8 @@ const Menu = () => {
 
     return (
         <section id="menu" aria-labelledby="menu-heading">
-            <img src="/images/slider-left-leaf.png" alt="left-leaf" id="m-left-leaf"/>
-            <img src="/images/slider-right-leaf.png" alt="right-leaf" id="m-right-leaf"/>
+            <img src="/images/slider-left-leaf.png" alt="left-leaf" id="m-left-leaf" loading="lazy" decoding="async"/>
+            <img src="/images/slider-right-leaf.png" alt="right-leaf" id="m-right-leaf" loading="lazy" decoding="async"/>
 
             <h2 id="menu-heading" className="sr-only">
                 Cocktail Menu
@@ -75,7 +74,7 @@ const Menu = () => {
                 </div>
 
                 <div className="cocktail">
-                    <img src={currentCocktail.image} className="object-contain"/>
+                    <img src={currentCocktail.image} className="object-contain" loading="lazy" decoding="async"/>
                 </div>
 
                 <div className="recipe">
